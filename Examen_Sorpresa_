@@ -1,0 +1,90 @@
+if __name__ == "__main__":
+    # Crear puntos
+    A = Punto(2, 3)
+    B = Punto(5, 5)
+    C = Punto(-3, -1)
+    D = Punto(0, 0)
+
+    print("Puntos:")
+    print("A:", A)
+    print("B:", B)
+    print("C:", C)
+    print("D:", D)
+
+    print("\nCuadrantes:")
+    print("A:", A.cuadrante())
+    print("C:", C.cuadrante())
+    print("D:", D.cuadrante())
+
+    print("\nVectores:")
+    print("AB:", A.vector(B))
+    print("BA:", B.vector(A))
+
+    # Optativo: distancia entre puntos
+    def distancia(p1, p2):
+        return ((p2.x - p1.x)**2 + (p2.y - p1.y)**2)**0.5
+
+    print("\nDistancias:")
+    print("Distancia A-B:", distancia(A, B))
+    print("Distancia B-A:", distancia(B, A))
+
+    # Optativo: punto más lejos del origen
+    distancias = {"A": distancia(A, D), "B": distancia(B, D), "C": distancia(C, D)}
+    mas_lejos = max(distancias, key=distancias.get)
+    print(f"\nEl punto más lejos del origen es: {mas_lejos} con distancia {distancias[mas_lejos]}")
+
+    # Crear rectángulo con A y B
+    rect = Rectangulo(A, B)
+    print("\nRectángulo formado por A y B:")
+    print("Base:", rect.base())
+    print("Altura:", rect.altura())
+    print("Área:", rect.area())
+
+class Punto:
+    def __init__(self, x=0, y=0):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"({self.x},{self.y})"
+
+        def cuadrante(self):
+            if self.x == 0 and self.y == 0:
+                return "Origen"
+            elif self.x == 0:
+                return "Eje Y"
+            elif self.y == 0:
+                return "Eje X"
+            elif self.x > 0 and self.y > 0:
+                return "Primer cuadrante"
+            elif self.x < 0 and self.y > 0:
+                return "Segundo cuadrante"
+            elif self.x < 0 and self.y < 0:
+                return "Tercer cuadrante"
+            elif self.x > 0 and self.y < 0:
+                return "Cuarto cuadrante"
+
+        def vector(self, otro_punto):
+            return (otro_punto.x - self.x, otro_punto.y - self.y)
+
+
+
+class Rectangulo:
+    def __init__(self, p1=None, p2=None):
+        if p1 is None:
+            p1 = Punto()
+        if p2 is None:
+            p2 = Punto()
+        self.p1 = p1
+        self.p2 = p2
+
+    def base(self):
+        return abs(self.p2.x - self.p1.x)
+
+    def altura(self):
+        return abs(self.p2.y - self.p1.y)
+
+    def area(self):
+        return self.base() * self.altura()
+
+
